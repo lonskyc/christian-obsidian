@@ -1,0 +1,57 @@
+properties:
+  note.Design Stage Status:
+    displayName: Design Stage
+  note.PO Status:
+    displayName: PO Sent
+  note.Job Status History:
+    displayName: History - Job Status
+views:
+  - type: table
+    name: Table
+    filters:
+      and:
+        - Client == "Rivian"
+        - file.name != "_Rivian New Project - Template"
+        - Type == "Full Design Project"
+    order:
+      - file.name
+      - aliases
+      - Job Status
+      - Job Status History
+      - Project Manager
+      - Design Stage Status
+      - PO Status
+      - Site Survey Status
+      - Utility Feasibility Status
+      - Switchgear Submittal Status
+      - Utility Map Status
+      - Job# - Blymyer
+      - Address
+      - Utility
+      - Client
+      - Type
+    sort:
+      - property: aliases
+        direction: ASC
+      - property: PO Status
+        direction: DESC
+      - property: Utility Feasibility Status
+        direction: ASC
+      - property: Job Status
+        direction: DESC
+      - property: Job# - Blymyer
+        direction: ASC
+      - property: file.name
+        direction: DESC
+      - property: Address
+        direction: ASC
+      - property: Site Survey Status
+        direction: ASC
+    columnSize:
+      file.name: 95
+      note.aliases: 260
+      note.Job Status: 140
+      note.Job Status History: 87
+      note.PO Status: 118
+      note.Switchgear Submittal Status: 225
+      note.Utility: 220
